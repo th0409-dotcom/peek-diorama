@@ -292,7 +292,7 @@ sign.position.set(EXIT_X, 2.35, COR_FAR + 0.08); scene.add(sign); tappables.push
 const signLight = new THREE.PointLight(0x33ff77, 0.9, 3.2, 2); signLight.position.set(EXIT_X, 2.2, COR_FAR + 0.5); scene.add(signLight);
 
 // 鍵（廊下の左奥の床）
-const KEY_POS = new THREE.Vector3(-3.5, 0.03, -3.9);
+const KEY_POS = new THREE.Vector3(-3.1, 0.04, -3.8);
 const keyGroup = new THREE.Group();
 {
   const gold = new THREE.MeshStandardMaterial({ color: 0xd9b45a, metalness: .9, roughness: .25, emissive: 0x3a2a05 });
@@ -303,10 +303,10 @@ const keyGroup = new THREE.Group();
   const hit = new THREE.Mesh(new THREE.SphereGeometry(0.22, 8, 6), new THREE.MeshBasicMaterial({ visible: false }));
   hit.position.x = 0.08;
   keyGroup.add(ring, shaft, bit, hit);
-  keyGroup.position.copy(KEY_POS); keyGroup.rotation.y = 0.6; scene.add(keyGroup);
+  keyGroup.position.copy(KEY_POS); keyGroup.rotation.y = 0.6; keyGroup.scale.setScalar(1.7); scene.add(keyGroup);
   keyGroup.userData.hit = hit; tappables.push(hit);
 }
-const keyLight = new THREE.PointLight(0xffd27a, 0.6, 1.4, 2); keyLight.position.set(KEY_POS.x, 0.35, KEY_POS.z + 0.2); scene.add(keyLight);
+const keyLight = new THREE.PointLight(0xffd27a, 0.9, 1.8, 2); keyLight.position.set(KEY_POS.x, 0.35, KEY_POS.z + 0.2); scene.add(keyLight);
 
 // 照明
 scene.add(new THREE.AmbientLight(0x1c2630, 0.7));
@@ -655,8 +655,8 @@ function updateMonster(dt) {
     const peek = peekAmount();
     const dist = Math.hypot(M.x - eye.x, M.z - eye.z);
     const distF = clamp(1.4 - dist / 8, 0.5, 1.2);
-    if (vis && face > 0.5 && peek > 0.05) exposure += (0.12 + 1.6 * Math.pow(peek, 1.2)) * distF * dt;
-    else if (vis && face > 0.0 && peek > 0.05) exposure += 0.25 * peek * distF * dt;
+    if (vis && face > 0.7 && peek > 0.05) exposure += (0.12 + 1.1 * Math.pow(peek, 1.3)) * distF * dt;
+    else if (vis && face > 0.3 && peek > 0.05) exposure += 0.15 * peek * distF * dt;
     else exposure = Math.max(0, exposure - TUNE.decay * dt);
 
     if (exposure >= TUNE.caughtAt) setMonsterState('attack');
