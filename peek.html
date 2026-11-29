@@ -49,8 +49,8 @@
   #rotate{position:fixed;inset:0;background:#000;z-index:50;display:none;align-items:center;justify-content:center;
     font-size:6vw;letter-spacing:.2em;text-align:center}
   @media (orientation:portrait){ #rotate.need{display:flex} }
-  #overTitle{font-size:min(14vh,11vw);color:#c22;letter-spacing:.3em;margin:0 0 4vh .3em;font-weight:400}
-  #clearTitle{font-size:min(12vh,10vw);color:#cfe;letter-spacing:.3em;margin:0 0 2vh .3em;font-weight:400}
+  #overTitle{white-space:nowrap;font-size:min(14vh,11vw);color:#c22;letter-spacing:.3em;margin:0 0 4vh .3em;font-weight:400}
+  #clearTitle{white-space:nowrap;font-size:min(12vh,10vw);color:#cfe;letter-spacing:.3em;margin:0 0 2vh .3em;font-weight:400}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 </head>
@@ -655,8 +655,8 @@ function updateMonster(dt) {
     const peek = peekAmount();
     const dist = Math.hypot(M.x - eye.x, M.z - eye.z);
     const distF = clamp(1.4 - dist / 8, 0.5, 1.2);
-    if (vis && face > 0.5) exposure += (0.3 + 1.5 * Math.pow(peek, 1.2)) * distF * dt;
-    else if (vis && face > 0.0) exposure += 0.25 * peek * distF * dt;
+    if (vis && face > 0.5 && peek > 0.05) exposure += (0.12 + 1.6 * Math.pow(peek, 1.2)) * distF * dt;
+    else if (vis && face > 0.0 && peek > 0.05) exposure += 0.25 * peek * distF * dt;
     else exposure = Math.max(0, exposure - TUNE.decay * dt);
 
     if (exposure >= TUNE.caughtAt) setMonsterState('attack');
